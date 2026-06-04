@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+
+  erp-db:
+    image: postgres:16
+    container_name: erp-db
+    environment:
+      POSTGRES_DB: erp_db
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+
+  wms-db:
+    image: postgres:16
+    container_name: wms-db
+    environment:
+      POSTGRES_DB: wms_db
+      POSTGRES_USER: wms_user
+      POSTGRES_PASSWORD: wms_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - wms_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  erp_data:
+  wms_data:
